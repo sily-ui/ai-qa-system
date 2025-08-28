@@ -1,0 +1,396 @@
+@import './variables.scss';
+
+// 重置样式
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#app {
+  height: 100%;
+}
+
+// 滚动条样式
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--el-bg-color-page);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--el-border-color-light);
+  border-radius: 3px;
+  
+  &:hover {
+    background: var(--el-border-color);
+  }
+}
+
+// 通用工具类
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+.overflow-auto {
+  overflow: auto;
+}
+
+// 间距工具类
+@for $i from 0 through 10 {
+  .m-#{$i} {
+    margin: #{$i * 4}px;
+  }
+  .mt-#{$i} {
+    margin-top: #{$i * 4}px;
+  }
+  .mr-#{$i} {
+    margin-right: #{$i * 4}px;
+  }
+  .mb-#{$i} {
+    margin-bottom: #{$i * 4}px;
+  }
+  .ml-#{$i} {
+    margin-left: #{$i * 4}px;
+  }
+  .mx-#{$i} {
+    margin-left: #{$i * 4}px;
+    margin-right: #{$i * 4}px;
+  }
+  .my-#{$i} {
+    margin-top: #{$i * 4}px;
+    margin-bottom: #{$i * 4}px;
+  }
+  
+  .p-#{$i} {
+    padding: #{$i * 4}px;
+  }
+  .pt-#{$i} {
+    padding-top: #{$i * 4}px;
+  }
+  .pr-#{$i} {
+    padding-right: #{$i * 4}px;
+  }
+  .pb-#{$i} {
+    padding-bottom: #{$i * 4}px;
+  }
+  .pl-#{$i} {
+    padding-left: #{$i * 4}px;
+  }
+  .px-#{$i} {
+    padding-left: #{$i * 4}px;
+    padding-right: #{$i * 4}px;
+  }
+  .py-#{$i} {
+    padding-top: #{$i * 4}px;
+    padding-bottom: #{$i * 4}px;
+  }
+}
+
+// 聊天相关样式
+.chat-container {
+  height: 100vh;
+  display: flex;
+  background: var(--el-bg-color-page);
+}
+
+.chat-sidebar {
+  width: $chat-sidebar-width;
+  background: var(--el-bg-color);
+  border-right: 1px solid var(--el-border-color-lighter);
+  transition: width 0.3s ease;
+  
+  &.collapsed {
+    width: $chat-sidebar-collapsed-width;
+  }
+}
+
+.chat-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.chat-header {
+  height: $chat-header-height;
+  background: var(--el-bg-color);
+  border-bottom: 1px solid var(--el-border-color-lighter);
+  display: flex;
+  align-items: center;
+  padding: 0 $spacing-lg;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: $spacing-lg;
+}
+
+.chat-input {
+  background: var(--el-bg-color);
+  border-top: 1px solid var(--el-border-color-lighter);
+  padding: $spacing-lg;
+}
+
+// 消息样式
+.message-item {
+  margin-bottom: $message-spacing;
+  display: flex;
+  
+  &.user {
+    justify-content: flex-end;
+    
+    .message-bubble {
+      background: $user-message-bg;
+      color: $user-message-color;
+      border-bottom-right-radius: 4px;
+    }
+  }
+  
+  &.assistant {
+    justify-content: flex-start;
+    
+    .message-bubble {
+      background: var(--chat-ai-message-bg, $ai-message-bg);
+      color: var(--el-text-color-primary);
+      border-bottom-left-radius: 4px;
+    }
+  }
+  
+  &.system {
+    justify-content: center;
+    
+    .message-bubble {
+      background: var(--chat-system-message-bg, $system-message-bg);
+      color: var(--el-text-color-secondary);
+      font-size: $font-size-small;
+      max-width: 80%;
+    }
+  }
+}
+
+.message-bubble {
+  max-width: $message-max-width;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $message-bubble-radius;
+  word-wrap: break-word;
+  line-height: 1.5;
+  
+  // 代码块样式
+  pre {
+    background: rgba(0, 0, 0, 0.1);
+    padding: $spacing-sm;
+    border-radius: $border-radius-base;
+    margin: $spacing-xs 0;
+    overflow-x: auto;
+    
+    code {
+      background: none;
+      padding: 0;
+    }
+  }
+  
+  // 行内代码样式
+  code {
+    background: rgba(0, 0, 0, 0.1);
+    padding: 2px 4px;
+    border-radius: 2px;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    font-size: 0.9em;
+  }
+  
+  // 图片样式
+  img {
+    max-width: 100%;
+    border-radius: $border-radius-base;
+    margin: $spacing-xs 0;
+  }
+}
+
+.message-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: $border-radius-circle;
+  margin: 0 $spacing-sm;
+  flex-shrink: 0;
+}
+
+.message-time {
+  font-size: $font-size-extra-small;
+  color: var(--el-text-color-placeholder);
+  margin-top: $spacing-xs;
+  text-align: center;
+}
+
+// 加载动画
+.loading-dots {
+  display: inline-flex;
+  align-items: center;
+  
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    margin: 0 2px;
+    animation: loading-dots 1.4s infinite ease-in-out;
+    
+    &:nth-child(1) { animation-delay: -0.32s; }
+    &:nth-child(2) { animation-delay: -0.16s; }
+  }
+}
+
+@keyframes loading-dots {
+  0%, 80%, 100% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+// 响应式设计
+@media (max-width: $breakpoint-md) {
+  .chat-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    z-index: $z-index-top;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    
+    &.show {
+      transform: translateX(0);
+    }
+  }
+  
+  .chat-main {
+    width: 100%;
+  }
+  
+  .message-bubble {
+    max-width: 85%;
+  }
+}
+
+@media (max-width: $breakpoint-sm) {
+  .chat-messages {
+    padding: $spacing-md;
+  }
+  
+  .chat-input {
+    padding: $spacing-md;
+  }
+  
+  .message-bubble {
+    max-width: 90%;
+    padding: $spacing-xs $spacing-sm;
+  }
+}
+
+// 打字机效果
+.typewriter {
+  overflow: hidden;
+  border-right: 2px solid;
+  white-space: nowrap;
+  animation: typewriter 2s steps(40, end), blink-caret 0.75s step-end infinite;
+}
+
+@keyframes typewriter {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent; }
+  50% { border-color: currentColor; }
+}
+
+// 自定义Element Plus组件样式
+.el-button {
+  &.is-circle {
+    padding: 8px;
+  }
+}
+
+.el-input {
+  &.is-focus {
+    .el-input__wrapper {
+      box-shadow: 0 0 0 1px var(--el-color-primary) inset;
+    }
+  }
+}
+
+// 文件上传样式
+.upload-area {
+  border: 2px dashed var(--el-border-color-light);
+  border-radius: $border-radius-base;
+  padding: $spacing-xl;
+  text-align: center;
+  transition: border-color 0.3s ease;
+  
+  &:hover {
+    border-color: var(--el-color-primary);
+  }
+  
+  &.dragover {
+    border-color: var(--el-color-primary);
+    background: var(--el-color-primary-light-9);
+  }
+}
